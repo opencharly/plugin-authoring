@@ -49,7 +49,7 @@ func TestScaffoldProject_AddImageRoundtrip(t *testing.T) {
 	if err := kit.ScaffoldProject(dir); err != nil {
 		t.Fatalf("ScaffoldProject: %v", err)
 	}
-	if err := kit.AddBox(dir, "hello", "quay.io/fedora/fedora:43", []string{"sshd"}); err != nil {
+	if err := kit.AddBox(dir, "hello", "quay.io/fedora/fedora:43", []string{"rpm"}, []string{"sshd"}); err != nil {
 		t.Fatalf("AddBox: %v", err)
 	}
 	// The scaffold's charly.yml leading comment is untouched — AddBox writes a
