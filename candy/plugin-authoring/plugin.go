@@ -46,8 +46,6 @@ import (
 //go:embed schema/*.cue
 var schemaFS embed.FS
 
-// calver is the candy's identity CalVer (advertised over Describe).
-
 // authoringCommandParent is the CLI command group every word below NESTS under — part of each
 // capability's declared IDENTITY (command:<word>:box), keyed distinctly by charly's provider
 // registry and the generated word→ref index.
