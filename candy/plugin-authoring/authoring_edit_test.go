@@ -23,7 +23,7 @@ func TestAddCandyToBox(t *testing.T) {
 	if err := kit.ScaffoldProject(dir); err != nil {
 		t.Fatalf("ScaffoldProject: %v", err)
 	}
-	if err := kit.AddBox(dir, "hello", "fedora", nil); err != nil {
+	if err := kit.AddBox(dir, "hello", "fedora", []string{"rpm"}, nil); err != nil {
 		t.Fatalf("AddBox: %v", err)
 	}
 	if err := addCandyToBox(dir, "hello", "sshd"); err != nil {
@@ -51,7 +51,7 @@ func TestRemoveCandyFromBox(t *testing.T) {
 	if err := kit.ScaffoldProject(dir); err != nil {
 		t.Fatalf("ScaffoldProject: %v", err)
 	}
-	if err := kit.AddBox(dir, "hello", "fedora", []string{"sshd", "tmux"}); err != nil {
+	if err := kit.AddBox(dir, "hello", "fedora", []string{"rpm"}, []string{"sshd", "tmux"}); err != nil {
 		t.Fatalf("AddBox: %v", err)
 	}
 	if err := removeCandyFromBox(dir, "hello", "sshd"); err != nil {

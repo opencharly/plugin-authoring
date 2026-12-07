@@ -47,7 +47,6 @@ import (
 var schemaFS embed.FS
 
 // calver is the candy's identity CalVer (advertised over Describe).
-const calver = "2026.196.0000"
 
 // authoringCommandParent is the CLI command group every word below NESTS under — part of each
 // capability's declared IDENTITY (command:<word>:box), keyed distinctly by charly's provider
@@ -74,7 +73,7 @@ func NewMeta() pb.PluginMetaServer {
 	for _, w := range authoringCommandWords {
 		caps = append(caps, sdk.ProvidedCapability{Class: "command", Word: w, CommandParent: authoringCommandParent})
 	}
-	return sdk.NewMeta(calver, caps, schemaFS)
+	return sdk.NewMeta(caps, schemaFS)
 }
 
 // CliMain is the OUT-OF-PROCESS command entry — unreachable in the canonical compiled-in placement.
